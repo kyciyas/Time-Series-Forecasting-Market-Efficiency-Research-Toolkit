@@ -6,27 +6,29 @@ This project is a **quantitative research framework for financial time series an
 
 > **Modeling, forecasting, and statistical validation of interest rate dynamics**
 
-The goal is to evaluate whether classical time series models (ARIMA family) can extract predictive structure from macro-financial data, and to test the limits of linear stochastic models under realistic market conditions.
+The goal is to evaluate whether classical time series models (AR / ARIMA family) can extract predictive structure from macro-financial data, and to test the limits of linear stochastic models under realistic market conditions.
 
 ---
 
 ## Key Features
 
-### 1. Time Series Data Pipeline
+### 1. Data Pipeline
 - Integration with **Bank of Korea ECOS API**
 - Automated data extraction and preprocessing
 - Clean alignment of time index and numerical transformation
 - Support for macro-financial indicators (e.g., Korean 3Y Treasury Yield)
-- 
-**Note:** This project does not include any API keys. Users must provide their own ECOS API key to run the data pipeline.
+
+ **Note:** This project does not include any API keys. Users must provide their own ECOS API key to run the data pipeline.
+
 ---
 
 ### 2. Econometric Modeling
+
 Implemented models include:
 
-- AR(1), AR(2)
+- AR(1), AR(2) models (`AR.py`)
 - ARIMA(0,1,0) (Random Walk baseline)
-- ARIMA(1,1,0)
+- ARIMA(1,1,0) and extended ARIMA variants (`ARIMA.py`)
 - Rolling-window autoregression framework
 
 Each model is evaluated under identical conditions for fair comparison.
@@ -34,6 +36,7 @@ Each model is evaluated under identical conditions for fair comparison.
 ---
 
 ### 3. Forecasting Framework
+
 - Rolling-window out-of-sample forecasting
 - Expanding and fixed window evaluation
 - Multi-horizon prediction testing
@@ -75,23 +78,74 @@ These tests evaluate whether the underlying process is stationary or consistent 
 
 ---
 
-## Interpretation
-
-This project demonstrates that:
-
-- Classical linear time series models have **limited predictive power in macro interest rate data**
-- Market dynamics are dominated by **noise and structural shocks rather than deterministic patterns**
-- Simple benchmarks (Random Walk) remain highly competitive
-
----
-
 ## Project Structure
 
 ```plaintext
 project/
-├── data/                # Data ingestion (ECOS API)
-├── models/              # AR, ARIMA implementations
-├── evaluation/          # RMSE, AIC/BIC, diagnostics
-├── analysis/            # ACF, PACF, ADF tests
-├── main.py              # Experiment runner
+├── main.py
+├── Datahandler.py
+├── AR.py
+├── ARIMA.py
+├── evaluation/          # (optional extensions: metrics / utils)
+├── analysis/           # (ACF, PACF, ADF helpers if separated)
 └── README.md
+
+## Module Description
+
+### Datahandler.py
+- Downloads and preprocesses macro-financial time series data  
+- Handles time alignment, missing values, and transformation  
+- Outputs clean price/return series for modeling  
+
+### AR.py
+- Implements AR(p) rolling-window forecasting  
+- Supports multi-lag experimentation  
+- Produces prediction series and evaluation metrics  
+
+### ARIMA.py
+- Implements ARIMA family models  
+- Includes AIC/BIC model selection  
+- Provides in-sample and out-of-sample evaluation  
+- Residual diagnostics and statistical testing  
+
+### main.py
+- Orchestrates full pipeline  
+- Runs data → model → evaluation workflow  
+- Produces comparative results across models  
+
+---
+
+## Tech Stack
+
+- Python  
+- NumPy / Pandas  
+- Statsmodels  
+- Scikit-learn  
+- Matplotlib  
+- ECOS API (Bank of Korea)  
+
+---
+
+## Skills Demonstrated
+
+- Time series econometrics  
+- Statistical hypothesis testing  
+- Forecast evaluation design  
+- Model comparison and validation  
+- Modular research code architecture  
+- Financial data preprocessing  
+
+---
+
+## Future Work
+
+- Extension to GARCH volatility modeling  
+- Regime-switching models (Markov models)  
+- Machine learning-based forecasting benchmarks  
+- Integration with portfolio construction / alpha pipeline  
+
+---
+
+## Summary
+
+This project provides an empirical investigation of classical econometric models applied to macro-financial time series, highlighting the limitations of linear forecasting approaches in the presence of non-stationarity and fat-tailed distributions.
