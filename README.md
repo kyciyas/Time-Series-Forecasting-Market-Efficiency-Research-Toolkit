@@ -1,5 +1,5 @@
 # Time Series Forecasting & Market Efficiency Research Toolkit
-
+> **Language**: [English] | [한국어](./README_KR.md)
 ## Overview
 
 This project is a **quantitative research framework for financial time series analysis**, focusing on:
@@ -89,7 +89,7 @@ project/
 ├── evaluation/          # (optional extensions: metrics / utils)
 ├── analysis/           # (ACF, PACF, ADF helpers if separated)
 └── README.md
-
+```
 ## Module Description
 
 ### Datahandler.py
